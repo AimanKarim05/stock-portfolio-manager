@@ -9,11 +9,27 @@ class Stock:
         self.__price = price
         self.__shares = shares
 
-    def get_price(self):
+    @property
+    def price(self):
         return self.__price
 
-    def get_shares(self):
+    @price.setter
+    def price(self, new_price):
+        if new_price <= 0:
+            print("Invalid price")
+        else:
+            self.__price = new_price
+    
+    @property
+    def shares(self):
         return self.__shares
+
+    @shares.setter
+    def shares(self, new_shares):
+        if new_shares < 0:
+            print("Invalid value")
+        else:
+            self.__shares = new_shares
     
     def display_info(self):
         print(self.name)
@@ -47,6 +63,12 @@ class Stock:
         else:
             self.__price = new_price
             return self.__price
+    
+    def set_shares(self, new_shares):
+        if new_shares < 0:
+            return "Invalid amount"
+        self.__shares = new_shares
+
 
 
 class Portfolio:
@@ -99,5 +121,18 @@ my_portfolio.add_stock(stock1)
 my_portfolio.add_stock(stock2)
 my_portfolio.add_stock(stock3)
 
-print(stock1.get_price())
-print(stock1.get_shares())
+#==========================================
+
+stock1.price = 350
+stock1.shares = 25
+
+print(stock1.price)
+print(stock1.shares)
+
+stock1.price = -100
+stock1.shares = -5
+
+print(stock1.price)
+print(stock1.shares)
+
+print(stock1.calculate_value())
