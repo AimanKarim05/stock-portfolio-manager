@@ -117,7 +117,7 @@ class DividendStocks(Stock):
         dividend = self.shares * dividend_per_share
         return dividend 
 
-# CREATE OBJECTS (Constructor Test)
+
 my_portfolio = Portfolio("Aiman")
 
 stock1 = Stock("Apple", "AAPL", 200, 10)
@@ -125,27 +125,20 @@ stock2 = Stock("Microsoft", "MSFT", 400, 5)
 stock3 = Stock("Nvidia", "NVDA", 150, 12)
 stock4 = DividendStocks("Coca-Cola", "KO", 60, 20)
 
-# STOCK CLASS TESTS
 
-# Display information
+# STOCK CLASS TESTS
 stock1.display_info()
 
-# Calculate investment value
 print(stock1.calculate_value())
 
-# Buy shares
 stock1.buy_shares(5)
 
-# Sell shares
 stock1.sell_shares(3)
 
-# Update price
 stock1.update_price(250)
 
-# Set shares
 stock1.set_shares(20)
 
-# Price getter
 print(stock1.price)
 
 # Price setter
@@ -157,27 +150,20 @@ print(stock1.shares)
 # Shares setter
 stock1.shares = 25
 
-# PORTFOLIO CLASS TESTS
 
-# Add stocks
+# PORTFOLIO CLASS TESTS
 my_portfolio.add_stock(stock1)
 my_portfolio.add_stock(stock2)
 my_portfolio.add_stock(stock3)
 my_portfolio.add_stock(stock4)
 
-# Display all stocks
 my_portfolio.display_stocks()
 
-# Calculate total portfolio value
 print(my_portfolio.calculate_total())
 
-# Search for a stock
 print(my_portfolio.search_stock("AAPL").name)
 
-# Remove a stock
 my_portfolio.remove_stock("MSFT")
-
-# INHERITANCE TESTS
 
 # Inherited buy method
 stock4.buy_shares(1)
@@ -188,7 +174,6 @@ print(stock4.calculate_value())
 # Child class's own method
 print(stock4.calculate_dividend(2))
 
-# VALIDATION TESTS
 
 stock1.price = -100
 stock1.shares = -5
@@ -197,8 +182,3 @@ print(stock1.buy_shares(-10))
 print(stock1.sell_shares(999))
 print(stock1.update_price(-50))
 print(stock1.set_shares(-10))
-
-print(stock1.price)
-print(stock1.shares)
-
-print(stock1.calculate_value())
